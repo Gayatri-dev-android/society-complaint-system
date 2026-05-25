@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Complaint System - Admin Panel</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <h1><i class="fa-solid fa-building-shield"></i> Society Complaint Management</h1>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="resident.html"><i class="fa-solid fa-user-pen"></i> Resident Panel</a>
+            <a href="admin.html" class="active"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+            <a href="#" id="logoutBtn" class="btn-logout" style="display: none;" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </nav>
+
+    <!-- Administrative Console (hidden until verified) -->
+    <div id="adminConsole" style="display: none;">
+        <div class="main-container">
+
+            <!-- Table showing All Complaints -->
+            <div class="table-container">
+                <h2><i class="fa-solid fa-gears"></i> Administrator Console - All Complaints</h2>
+                
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Complaint Details</th>
+                                <th>Priority</th>
+                                <th>Status Dropdown</th>
+                                <th>Assign Staff</th>
+                                <th>Management Remarks</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminComplaintList">
+                            <!-- Loaded dynamically via js/admin.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Login Gate Overlay -->
+    <div id="loginGate" class="login-overlay">
+        <div class="login-card" id="loginCard">
+            <div class="login-header">
+                <div class="login-icon-wrapper">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2>Admin Verification</h2>
+                <p>Please enter the administrator password to access the console.</p>
+            </div>
+            <div class="login-form">
+                <div class="login-error-msg" id="loginErrorMsg">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="errorText">Incorrect password! Please try again.</span>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Administrator Password</label>
+                    <div class="password-input-container">
+                        <input type="password" id="adminPassword" placeholder="Enter admin password" onkeydown="if(event.key === 'Enter') validateAdminPassword()">
+                        <button class="password-toggle-btn" onclick="togglePasswordVisibility()" type="button" id="passwordToggleBtn">
+                            <i class="fa-solid fa-eye" id="toggleIcon"></i>
+                        </button>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="validateAdminPassword()" style="margin-top: 10px; width: 100%;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Verify & Access
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Society Complaint System - Resident Panel</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <h1><i class="fa-solid fa-building-shield"></i> Society Complaint Management</h1>
+        <div class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+            <a href="resident.html" class="active"><i class="fa-solid fa-user-pen"></i> Resident Panel</a>
+            <a href="admin.html"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+        </div>
+    </nav>
+
+    <div class="main-container">
+        
+        <!-- Form to Submit Complaint -->
+        <div class="form-container">
+            <h2><i class="fa-solid fa-circle-plus"></i> Create Complaint</h2>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="title">Complaint Title</label>
+                    <input type="text" id="title" placeholder="Brief summary of the issue">
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Category / Type</label>
+                    <select id="type">
+                        <option value="">-- Select Category --</option>
+                        <option value="Water">Water Supply</option>
+                        <option value="Electricity">Electricity & Lighting</option>
+                        <option value="Security">Security Concern</option>
+                        <option value="Cleaning">Cleaning & Housekeeping</option>
+                    </select>
+                </div>
+
+                <div class="form-group form-group-full">
+                    <label for="description">Detailed Description</label>
+                    <textarea id="description" placeholder="Describe the issue in detail, specifying building, wing, and flat number if relevant..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority Level</label>
+                    <select id="priority">
+                        <option value="">-- Choose Priority --</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; text-align: right;">
+                <button onclick="saveComplaint()" class="btn-primary">
+                    <i class="fa-solid fa-paper-plane"></i> Submit Complaint
+                </button>
+            </div>
+        </div>
+
+        <!-- Table showing Submitted Complaints -->
+        <div class="table-container">
+            <h2><i class="fa-solid fa-list-ul"></i> My Submitted Complaints</h2>
+            
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Title / Subject</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Current Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="complaintList">
+                        <!-- Loaded dynamically via js/resident.js -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/resident.js"></script>
+
+</body>
+</html>
